@@ -5,12 +5,12 @@ import { getUserProgress, getUserSubscription } from "@/db/queries";
 import { challengeOptions, challengeProgress, challenges, userProgress, userStickers } from "@/db/schema";
 import catalogo from "@/lib/stickers-catalogo.json";
 import { syncSupplies } from "@/lib/supplies";
-import { auth } from "@clerk/nextjs/server";
+import { getSessionUserId } from "@/lib/sessao";
 import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
 export const upsertChallengeProgress = async (challengeId: number, answer: number | number[]) => {
-  const { userId } = await auth();
+  const userId = await getSessionUserId();
 
   if (!userId) {
     throw new Error("Não autorizado");

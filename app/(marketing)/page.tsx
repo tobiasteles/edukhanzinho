@@ -43,6 +43,9 @@ export default function Home() {
               <SignInButton mode="modal" forceRedirectUrl="/learn" signUpForceRedirectUrl="/learn">
                 <Button size="lg" variant="primaryOutline" className="w-full">Eu já tenho uma conta</Button>
               </SignInButton>
+              <Link href="/entrar" className="font-ui font-semibold text-edu-blue hover:underline">
+                Entrar com o código da turma
+              </Link>
             </SignedOut>
             <SignedIn>
               <Button size="lg" variant="secondary" className="w-full" asChild>

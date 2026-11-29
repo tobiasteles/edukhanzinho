@@ -198,7 +198,7 @@ export const classes = pgTable("classes", {
 });
 
 // nomeInterno: só o professor vê (primeiro nome). apelido + animal: o que as crianças veem.
-// studentUserId: preenchido quando a conta do aluno for criada (etapa 5.2).
+// studentUserId: conta do aluno no Clerk. codigoHash/codigoCifrado: código de acesso (veja lib/codigo.ts).
 export const classStudents = pgTable("class_students", {
   id: serial("id").primaryKey(),
   classId: integer("class_id")
@@ -208,5 +208,25 @@ export const classStudents = pgTable("class_students", {
   apelido: text("apelido").notNull(),
   animal: text("animal").notNull(),
   studentUserId: text("student_user_id").unique(),
+  codigoHash: text("codigo_hash").unique(),
+  codigoCifrado: text("codigo_cifrado"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// Tentativas erradas de entrar com código (limite por IP, guardado só como hash)
+export const loginFalhas = pgTable("login_falhas", {
+  id: serial("id").primaryKey(),
+  ipHash: text("ip_hash").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// Sessões dos alunos (login por código, sem Clerk). Só o hash do token fica aqui; apagar o aluno apaga as sessões.
+export const studentSessions = pgTable("student_sessions", {
+  id: serial("id").primaryKey(),
+  studentId: integer("student_id")
+    .references(() => classStudents.id, { onDelete: "cascade" })
+    .notNull(),
+  tokenHash: text("token_hash").notNull().unique(),
+  expiresAt: timestamp("expires_at").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });

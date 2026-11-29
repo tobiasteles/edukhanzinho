@@ -3,12 +3,12 @@
 import db from "@/db/drizzle";
 import { userSupplies } from "@/db/schema";
 import { START_CORDAS, START_PENAS } from "@/lib/supplies";
-import { auth } from "@clerk/nextjs/server";
+import { getSessionUserId } from "@/lib/sessao";
 import { and, eq, gt, sql } from "drizzle-orm";
 
 // Gasta 1 item do estoque. O desconto é feito no servidor: não dá para usar mais do que se tem.
 export const spendSupply = async (kind: "pena" | "corda") => {
-  const { userId } = await auth();
+  const userId = await getSessionUserId();
 
   if (!userId) throw new Error("Não autorizado");
   if (kind !== "pena" && kind !== "corda") throw new Error("Item inválido");

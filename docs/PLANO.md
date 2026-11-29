@@ -23,9 +23,9 @@ Decisões: personagem base = **bichinho** que a criança escolhe e veste; itens 
 - [ ] **4.4** Revisão inteligente (letras/sílabas erradas voltam mais).
 - [ ] **4.6** Mascote e história na trilha · [ ] **4.7** Mini-livros com leitura acompanhada · [ ] **4.8** Fichas para imprimir (PDF).
 ## Fase 5 — Escola (turmas e professores)
-Decisões: o professor cadastra só o **primeiro nome**; as crianças veem apenas **apelido + bichinho**; sem sobrenome, sem foto.
-- [~] **5.1 Professor e turmas** — tabelas (`teachers`, `classes`, `class_students`), script para liberar professores e a área `/professor` (criar turma, adicionar/remover alunos, apelidos automáticos).
-- [ ] **5.2 Login do aluno por código/QR** — o professor cria as contas; a criança entra com um cartão (QR/código) impresso, sem e-mail. Depende de configurar o Clerk (usuário sem e-mail).
+Decisões: **Clerk só para adultos (professores/responsável); os dados e o login das crianças ficam no nosso banco**; o professor cadastra só o **primeiro nome**; as crianças veem apenas **apelido + bichinho**; sem sobrenome, sem foto.
+- [x] **5.1 Professor e turmas** — tabelas (`teachers`, `classes`, `class_students`), script para liberar professores e a área `/professor` (criar turma, adicionar/remover alunos, apelidos automáticos).
+- [~] **5.2 Login do aluno por código (sessão própria, sem Clerk)** — o professor escreve o nome; o sistema gera um **código de 8 caracteres** por aluno (guardado cifrado; o professor vê no painel e imprime os cartões). A criança entra em `/entrar` e recebe uma sessão própria (cookie httpOnly, 12 h; só o hash fica no banco). **Clerk só para adultos.** Exige `CODIGO_SEGREDO` no .env.
 - [ ] **5.3 Painel do professor** — progresso da turma, letras/sílabas mais erradas, quem travou (exige registrar os erros) — também alimenta a 4.4 (revisão inteligente).
 - [ ] **5.4 Meta da turma + avatar (D)** — meta coletiva no lugar da Classificação; apelido e bichinho no lugar de nome e foto em todo o app.
 - [ ] **5.5 Conformidade** — termo de consentimento, política de privacidade, exclusão de dados, dados no Clerk (exterior), revisão jurídica (ECA Digital/LGPD).

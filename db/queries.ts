@@ -1,6 +1,6 @@
 import { cache } from "react";
 import db from "@/db/drizzle";
-import { auth } from "@clerk/nextjs/server";
+import { getSessionUserId } from "@/lib/sessao";
 import { and, count, eq } from "drizzle-orm";
 import {
   courses,
@@ -15,7 +15,7 @@ import {
 } from "@/db/schema";
 
 export const getUserProgress = cache(async () => {
-  const { userId } = await auth();
+  const userId = await getSessionUserId();
 
   if (!userId) {
     return null;
@@ -32,7 +32,7 @@ export const getUserProgress = cache(async () => {
 });
 
 export const getUnits = cache(async () => {
-  const { userId } = await auth();
+  const userId = await getSessionUserId();
   const userProgress = await getUserProgress();
 
   if (!userId || !userProgress?.activeCourseId) {
@@ -104,7 +104,7 @@ export const getCoursesById = cache(async (courseId: number) => {
 });
 
 export const getCourseProgress = cache(async () => {
-  const { userId } = await auth();
+  const userId = await getSessionUserId();
   const userProgress = await getUserProgress();
 
   if (!userId || !userProgress?.activeCourseId) {
@@ -151,7 +151,7 @@ export const getCourseProgress = cache(async () => {
 });
 
 export const getLesson = cache(async (id?: number) => {
-  const { userId } = await auth();
+  const userId = await getSessionUserId();
 
   if (!userId) {
     return null;
@@ -220,7 +220,7 @@ export const getLessonPercentage = cache(async () => {
 
 const DAY_IN_MS = 86_400_000;
 export const getUserSubscription = cache(async () => {
-  const { userId } = await auth();
+  const userId = await getSessionUserId();
 
   if (!userId) return null;
 
@@ -242,7 +242,7 @@ export const getUserSubscription = cache(async () => {
 });
 
 export const getTopTenUsers = cache(async () => {
-  const { userId } = await auth();
+  const userId = await getSessionUserId();
 
   if (!userId) {
     return [];
@@ -262,7 +262,7 @@ export const getTopTenUsers = cache(async () => {
 });
 
 export const getUserStickers = cache(async () => {
-  const { userId } = await auth();
+  const userId = await getSessionUserId();
 
   if (!userId) return [];
 
@@ -271,7 +271,7 @@ export const getUserStickers = cache(async () => {
 
 // Personagem salvo + números usados para liberar peças (atividades, figurinhas, palavras dominadas)
 export const getAvatarData = cache(async () => {
-  const { userId } = await auth();
+  const userId = await getSessionUserId();
 
   if (!userId) return null;
 
@@ -294,7 +294,7 @@ export const getAvatarData = cache(async () => {
 
 // Estoque de itens de apoio (sem gravar nada: quem ainda não tem linha começa com os valores iniciais)
 export const getSupplies = cache(async () => {
-  const { userId } = await auth();
+  const userId = await getSessionUserId();
 
   if (!userId) return { penas: 0, cordas: 0 };
 

@@ -4,7 +4,7 @@ import db from "@/db/drizzle";
 import { getAvatarData } from "@/db/queries";
 import { userAvatar } from "@/db/schema";
 import { ANIMALS, ITEMS, isUnlocked, SLOTS } from "@/lib/avatar-catalogo";
-import { auth } from "@clerk/nextjs/server";
+import { getSessionUserId } from "@/lib/sessao";
 import { revalidatePath } from "next/cache";
 
 type Input = {
@@ -17,7 +17,7 @@ type Input = {
 
 // Salva o personagem. O servidor confere cada peça: só entra o que a criança já conquistou.
 export const saveAvatar = async (input: Input) => {
-  const { userId } = await auth();
+  const userId = await getSessionUserId();
   const data = await getAvatarData();
 
   if (!userId || !data) throw new Error("Não autorizado");

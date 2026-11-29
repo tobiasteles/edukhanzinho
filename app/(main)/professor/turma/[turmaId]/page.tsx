@@ -1,8 +1,18 @@
 import { Avatar } from "@/components/avatar/avatar";
+import { decifrarCodigo, formatarCodigo } from "@/lib/codigo";
 import { getTeacher, getTurma } from "@/lib/professor";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { AdicionarAlunosForm, BotaoExcluirTurma, BotaoRemover } from "../../forms";
+import { AdicionarAlunosForm, BotaoExcluirTurma, BotaoRemover, CodigoAluno } from "../../forms";
+
+const mostrarCodigo = (cifrado: string | null) => {
+  if (!cifrado) return null;
+  try {
+    return formatarCodigo(decifrarCodigo(cifrado));
+  } catch {
+    return null;
+  }
+};
 
 const TurmaPage = async ({ params }: { params: Promise<{ turmaId: string }> }) => {
   const teacher = await getTeacher();
@@ -28,14 +38,28 @@ const TurmaPage = async ({ params }: { params: Promise<{ turmaId: string }> }) =
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold text-edu-ink">Alunos ({dados.alunos.length})</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-semibold text-edu-ink">Alunos ({dados.alunos.length})</h2>
+          {dados.alunos.length > 0 && (
+            <Link
+              href={`/cartoes/${dados.turma.id}`}
+              target="_blank"
+              className="rounded-2xl border-2 border-b-4 border-edu-blue-edge bg-edu-blue px-4 py-2 text-sm font-semibold text-white"
+            >
+              Cartões para imprimir
+            </Link>
+          )}
+        </div>
         {dados.alunos.length === 0 && <p className="text-edu-ink/70">Ainda não há alunos nesta turma.</p>}
         {dados.alunos.map((a) => (
-          <div key={a.id} className="flex items-center gap-4 rounded-2xl border-2 border-b-4 border-edu-line bg-white px-4 py-3">
+          <div key={a.id} className="flex flex-wrap items-center gap-4 rounded-2xl border-2 border-b-4 border-edu-line bg-white px-4 py-3">
             <Avatar look={{ animal: a.animal }} size={48} />
-            <div className="flex-1">
+            <div className="min-w-[160px] flex-1">
               <p className="font-semibold text-edu-ink">{a.nomeInterno}</p>
-              <p className="text-sm text-edu-ink/70">Apelido para as crianças: {a.apelido}</p>
+              <p className="text-sm text-edu-ink/70">Apelido: {a.apelido}</p>
+              <div className="mt-2">
+                <CodigoAluno alunoId={a.id} codigo={mostrarCodigo(a.codigoCifrado)} />
+              </div>
             </div>
             <BotaoRemover alunoId={a.id} />
           </div>

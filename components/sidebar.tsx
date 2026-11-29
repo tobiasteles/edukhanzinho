@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SidebarItem } from "./sidebar-item";
 import { ClerkLoaded, ClerkLoading, UserButton } from "@clerk/nextjs";
 import { Loader } from "lucide-react";
+import { AlunoSair } from "./aluno-sair";
 
 type Props = {
   className?: string;
@@ -42,6 +43,7 @@ export const Sidebar = ({ className }: Props) => {
         <ClerkLoaded>
             <UserButton afterSignOutUrl="/" />
         </ClerkLoaded>
+        <AlunoSair />
       </div>
     </div>
     

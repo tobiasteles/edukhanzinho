@@ -8,7 +8,7 @@ import {
   getUserSubscription,
 } from "@/db/queries";
 import { challengeProgress, challenges, userProgress } from "@/db/schema";
-import { auth, currentUser } from "@clerk/nextjs/server";
+import { getIdentidade, getSessionUserId } from "@/lib/sessao";
 import { and, eq, gte, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -16,12 +16,13 @@ import { redirect } from "next/navigation";
 
 
 export const upsertUserProgress = async (courseId: number) => {
-  const { userId } = await auth();
-  const user = await currentUser();
+  const ident = await getIdentidade();
 
-  if (!userId || !user) {
+  if (!ident) {
     throw new Error("Não autorizado!");
   }
+
+  const userId = ident.userId;
 
   const course = await getCoursesById(courseId);
 
@@ -38,8 +39,8 @@ export const upsertUserProgress = async (courseId: number) => {
   if (existingUserProgress) {
     await db.update(userProgress).set({
       activeCourseId: courseId,
-      userName: user.firstName || "User",
-      userImageSrc: user.imageUrl || "/user.png",
+      userName: ident.nome,
+      userImageSrc: ident.imagem,
     }).where(eq(userProgress.userId, userId));
 
     revalidatePath("/courses");
@@ -50,8 +51,8 @@ export const upsertUserProgress = async (courseId: number) => {
   await db.insert(userProgress).values({
     userId,
     activeCourseId: courseId,
-    userName: user.firstName || "User",
-    userImageSrc: user.imageUrl || "/user.png",
+    userName: ident.nome,
+    userImageSrc: ident.imagem,
   });
 
   revalidatePath("/courses");
@@ -60,7 +61,7 @@ export const upsertUserProgress = async (courseId: number) => {
 };
 
 export const reduceHearts = async (challengeId: number, lessonId: number) => {
-  const { userId } = await auth();
+  const userId = await getSessionUserId();
 
   if (!userId) {
     throw new Error("Não autorizado");

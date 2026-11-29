@@ -1,6 +1,6 @@
 "use client";
 
-import { adicionarAlunos, criarTurma, excluirTurma, removerAluno } from "@/actions/professor";
+import { adicionarAlunos, criarTurma, excluirTurma, gerarCodigoAluno, removerAluno } from "@/actions/professor";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -50,11 +50,12 @@ export const AdicionarAlunosForm = ({ turmaId }: { turmaId: number }) => {
         value={texto}
         onChange={(e) => setTexto(e.target.value)}
         rows={6}
-        placeholder={"Um primeiro nome por linha\nAna\nBruno\nCarla"}
+        placeholder={"Um primeiro nome por linha (até 20 por vez)\nAna\nBruno\nCarla"}
         className="w-full rounded-2xl border-2 border-edu-line bg-white p-4 font-ui text-edu-ink"
       />
       <p className="font-ui text-sm text-edu-ink/70">
-        Use só o primeiro nome (sem sobrenome nem dados pessoais). As crianças verão apenas um apelido de bichinho.
+        Use só o primeiro nome (sem sobrenome nem dados pessoais). Cada aluno recebe um código de acesso e um apelido de bichinho: as
+        crianças veem só o apelido.
       </p>
       <Button
         variant="secondary"
@@ -64,6 +65,7 @@ export const AdicionarAlunosForm = ({ turmaId }: { turmaId: number }) => {
             adicionarAlunos(turmaId, texto.split("\n"))
               .then((r) => {
                 toast.success(`${r.adicionados} aluno(s) adicionado(s)!`);
+                r.falhas.forEach((f) => toast.error(`${f.nome}: não foi possível criar (${f.erro})`));
                 setTexto("");
                 router.refresh();
               })
@@ -71,7 +73,42 @@ export const AdicionarAlunosForm = ({ turmaId }: { turmaId: number }) => {
           })
         }
       >
-        Adicionar alunos
+        {pending ? "Criando contas…" : "Adicionar alunos"}
+      </Button>
+    </div>
+  );
+};
+
+export const CodigoAluno = ({ alunoId, codigo }: { alunoId: number; codigo: string | null }) => {
+  const [pending, start] = useTransition();
+  const router = useRouter();
+
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <code className="rounded-xl bg-edu-cream px-3 py-1 font-mono text-lg tracking-widest text-edu-ink">{codigo ?? "sem código"}</code>
+      {codigo && (
+        <Button
+          size="sm"
+          variant="primaryOutline"
+          onClick={() => navigator.clipboard.writeText(codigo).then(() => toast.success("Código copiado!"))}
+        >
+          Copiar
+        </Button>
+      )}
+      <Button
+        size="sm"
+        variant="default"
+        disabled={pending}
+        onClick={() => {
+          if (codigo && !window.confirm("Gerar um código novo? O código antigo deixa de funcionar.")) return;
+          start(() => {
+            gerarCodigoAluno(alunoId)
+              .then(() => router.refresh())
+              .catch(erro);
+          });
+        }}
+      >
+        {codigo ? "Novo código" : "Gerar código"}
       </Button>
     </div>
   );
@@ -86,7 +123,7 @@ export const BotaoRemover = ({ alunoId }: { alunoId: number }) => {
       size="sm"
       disabled={pending}
       onClick={() => {
-        if (!window.confirm("Remover este aluno da turma?")) return;
+        if (!window.confirm("Remover este aluno? A conta e todo o progresso dele serão apagados.")) return;
         start(() => {
           removerAluno(alunoId)
             .then(() => router.refresh())
@@ -107,7 +144,7 @@ export const BotaoExcluirTurma = ({ turmaId }: { turmaId: number }) => {
       variant="dangerOutline"
       disabled={pending}
       onClick={() => {
-        if (!window.confirm("Excluir esta turma e todos os alunos dela? Isso não pode ser desfeito.")) return;
+        if (!window.confirm("Excluir esta turma, as contas e o progresso de todos os alunos? Isso não pode ser desfeito.")) return;
         start(() => {
           excluirTurma(turmaId)
             .then(() => router.push("/professor"))
@@ -119,3 +156,9 @@ export const BotaoExcluirTurma = ({ turmaId }: { turmaId: number }) => {
     </Button>
   );
 };
+
+export const BotaoImprimir = () => (
+  <Button variant="secondary" onClick={() => window.print()}>
+    Imprimir cartões
+  </Button>
+);

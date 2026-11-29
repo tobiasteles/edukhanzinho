@@ -12,6 +12,7 @@ const isLoggedArea = createRouteMatcher([
   '/album(.*)',
   '/personagem(.*)',
   '/professor(.*)',
+  '/cartoes(.*)',
   '/lesson(.*)',
 ])
 const isAdminArea = createRouteMatcher([
@@ -30,7 +31,7 @@ export default clerkMiddleware(async (auth, req) => {
   if (isLoggedArea(req)) {
     // deslogado volta para a página inicial (redirecionamento explícito, sem depender do 404 do auth.protect)
     const { userId } = await auth()
-    if (!userId) return NextResponse.redirect(new URL('/', req.url))
+    if (!userId && !req.cookies.has('aluno_sessao')) return NextResponse.redirect(new URL('/', req.url))
   }
   // a checagem de admin de verdade continua em lib/admin.ts (defesa em profundidade)
 })
