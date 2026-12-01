@@ -7,6 +7,7 @@ import {
   serial,
   text,
   timestamp,
+  index,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 
@@ -123,6 +124,7 @@ export const challengeProgress = pgTable("challenge_progress", {
     .references(() => challenges.id, { onDelete: "cascade" })
     .notNull(),
   completed: boolean("completed").notNull().default(false),
+  completedAt: timestamp("completed_at").defaultNow(),
 });
 
 export const challengeProgressRelations = relations(
@@ -230,3 +232,16 @@ export const studentSessions = pgTable("student_sessions", {
   expiresAt: timestamp("expires_at").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
+
+// Erros dos ALUNOS (para o painel do professor). Apagados junto com o aluno.
+export const wrongAnswers = pgTable(
+  "wrong_answers",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    challengeId: integer("challenge_id").notNull(),
+    habilidade: text("habilidade").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => [index("wrong_answers_user_idx").on(t.userId)]
+);

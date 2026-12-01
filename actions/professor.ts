@@ -11,6 +11,7 @@ import {
   userProgress,
   userStickers,
   userSupplies,
+  wrongAnswers,
 } from "@/db/schema";
 import { gerarApelido } from "@/lib/apelidos";
 import { ANIMALS } from "@/lib/avatar-catalogo";
@@ -61,6 +62,7 @@ const apagarDadosDoAluno = async (alunoId: number) => {
   await db.delete(userStickers).where(eq(userStickers.userId, userId));
   await db.delete(userAvatar).where(eq(userAvatar.userId, userId));
   await db.delete(userSupplies).where(eq(userSupplies.userId, userId));
+  await db.delete(wrongAnswers).where(eq(wrongAnswers.userId, userId));
   await db.delete(userProgress).where(eq(userProgress.userId, userId));
 };
 

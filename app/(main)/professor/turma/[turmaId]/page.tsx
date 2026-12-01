@@ -41,13 +41,21 @@ const TurmaPage = async ({ params }: { params: Promise<{ turmaId: string }> }) =
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-semibold text-edu-ink">Alunos ({dados.alunos.length})</h2>
           {dados.alunos.length > 0 && (
-            <Link
-              href={`/cartoes/${dados.turma.id}`}
-              target="_blank"
-              className="rounded-2xl border-2 border-b-4 border-edu-blue-edge bg-edu-blue px-4 py-2 text-sm font-semibold text-white"
-            >
-              Cartões para imprimir
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href={`/professor/turma/${dados.turma.id}/painel`}
+                className="rounded-2xl border-2 border-b-4 border-edu-green-edge bg-edu-green px-4 py-2 text-sm font-semibold text-white"
+              >
+                Ver progresso da turma
+              </Link>
+              <Link
+                href={`/cartoes/${dados.turma.id}`}
+                target="_blank"
+                className="rounded-2xl border-2 border-b-4 border-edu-blue-edge bg-edu-blue px-4 py-2 text-sm font-semibold text-white"
+              >
+                Cartões para imprimir
+              </Link>
+            </div>
           )}
         </div>
         {dados.alunos.length === 0 && <p className="text-edu-ink/70">Ainda não há alunos nesta turma.</p>}

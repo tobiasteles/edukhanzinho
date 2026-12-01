@@ -15,6 +15,7 @@ import { useAutoRead } from "@/lib/use-auto-read";
 import { SpeakButton } from "@/components/speak-button";
 import { Button } from "@/components/ui/button";
 import { spendSupply } from "@/actions/supplies";
+import { registrarErro } from "@/actions/erros";
 import { Feather, LifeBuoy } from "lucide-react";
 import { upsertChallengeProgress } from "@/actions/challenge-progress";
 import { toast } from "sonner";
@@ -240,6 +241,7 @@ export const Quiz = ({
     incorrectControls.play();
     setStatus("wrong");
     setRevealed(true);
+    if (challenge) void registrarErro(challenge.id).catch(() => {});
     speak(`A palavra é ${answerSeq.map((o) => o.text).join("")}`);
   };
 
@@ -291,6 +293,7 @@ export const Quiz = ({
       setWrongCount(attempts);
       incorrectControls.play();
       setStatus("wrong");
+      void registrarErro(challenge.id).catch(() => {}); // painel do professor
 
       if (attempts >= 2) {
         // 2 erros: mostra a resposta certa (com som) e deixa a criança seguir
