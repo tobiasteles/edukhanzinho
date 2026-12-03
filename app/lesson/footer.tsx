@@ -50,7 +50,7 @@ export const Footer = ({ onCheck, status, disabled, lessonId, revealed }: Props)
          <Button
          variant="default"
          size={isMobile ? "sm" : "lg"}
-         onClick={() => window.location.href = `/lesson/${lessonId}`}
+         onClick={() => window.location.href = `/lesson/${lessonId || "revisao"}`}
          >
             Pratique novamente.
          </Button>

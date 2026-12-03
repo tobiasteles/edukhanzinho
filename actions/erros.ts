@@ -6,10 +6,10 @@ import { habilidadeDe } from "@/lib/habilidade";
 import { getSessionUserId } from "@/lib/sessao";
 import { and, count, eq, gt } from "drizzle-orm";
 
-// Registra um erro do ALUNO (só alunos, para o painel do professor). Adultos não geram registro.
+// Registra um erro (alimenta a revisão inteligente e, no caso de alunos, o painel do professor).
 export const registrarErro = async (challengeId: number) => {
   const userId = await getSessionUserId();
-  if (!userId || !userId.startsWith("aluno_") || !Number.isInteger(challengeId)) return;
+  if (!userId || !Number.isInteger(challengeId)) return;
 
   // freio simples contra repetição absurda
   const [recentes] = await db

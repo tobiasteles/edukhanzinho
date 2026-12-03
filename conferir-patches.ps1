@@ -1,4 +1,4 @@
-# Confere quais patches já foram aplicados neste projeto. Rode na pasta do projeto:
+﻿# Confere quais patches já foram aplicados neste projeto. Rode na pasta do projeto:
 #   powershell -ExecutionPolicy Bypass -File .\conferir-patches.ps1
 $checks = @(
   @{ n='Fase 1   Segurança (rotas admin, webhook)'; patch='fase1-seguranca'; f='middleware.ts'; p='isStripeWebhook'; db=$false; nao=$false },
@@ -29,7 +29,8 @@ $checks = @(
   @{ n='Fase 5.1 Professor e turmas'; patch='fase5-1-professor-e-turmas'; f='lib/professor.ts'; p=$null; db=$true; nao=$false },
   @{ n='Fase 5.2b Login do aluno (sessão própria)'; patch='fase5-2b-sessao-propria'; f='lib/sessao.ts'; p=$null; db=$true; nao=$false },
   @{ n='Fase 5.2 (ANTIGO, não deve estar aplicado)'; patch='fase5-2-login-por-codigo'; f='actions/aluno-login.ts'; p='signInTokens'; db=$false; nao=$true },
-  @{ n='Fase 5.3 Painel do professor'; patch='fase5-3-painel-do-professor'; f='lib/painel.ts'; p=$null; db=$true; nao=$false }
+  @{ n='Fase 5.3 Painel do professor'; patch='fase5-3-painel-do-professor'; f='lib/painel.ts'; p=$null; db=$true; nao=$false },
+  @{ n='Fase 4.4 Revisão inteligente'; patch='fase4-4-revisao-inteligente'; f='lib/revisao.ts'; p=$null; db=$false; nao=$false }
 )
 
 Write-Host ""

@@ -20,7 +20,7 @@ Decisões: personagem base = **bichinho** que a criança escolhe e veste; itens 
 - [~] **D. Avatar no lugar da foto** — passa para a etapa 5.4 (apelido + bichinho no lugar de nome e foto, e fim da Classificação).
 
 ## Depois
-- [ ] **4.4** Revisão inteligente (letras/sílabas erradas voltam mais).
+- [x] **4.4** Revisão inteligente — `/lesson/revisao`: 6 atividades NOVAS sobre as habilidades mais erradas dos últimos 30 dias (erros com mais de 14 dias valem metade).
 - [ ] **4.6** Mascote e história na trilha · [ ] **4.7** Mini-livros com leitura acompanhada · [ ] **4.8** Fichas para imprimir (PDF).
 ## Fase 5 — Escola (turmas e professores)
 Decisões: **Clerk só para adultos (professores/responsável); os dados e o login das crianças ficam no nosso banco**; o professor cadastra só o **primeiro nome**; as crianças veem apenas **apelido + bichinho**; sem sobrenome, sem foto.
