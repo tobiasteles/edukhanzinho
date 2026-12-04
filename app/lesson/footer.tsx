@@ -20,7 +20,7 @@ export const Footer = ({ onCheck, status, disabled, lessonId, revealed }: Props)
   return (
     <footer
       className={cn(
-        "h-[100px] lg:h-[140px] border-t-2 border-edu-line/60 transition-colors duration-300",
+        "h-[100px] lg:h-[140px] shrink-0 border-t-2 border-edu-line/60 transition-colors duration-300",
         status === "correct" && "border-transparent bg-edu-green-soft",
         status === "wrong" && "border-transparent bg-edu-coral-soft"
       )}
