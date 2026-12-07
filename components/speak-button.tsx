@@ -9,9 +9,10 @@ import { useEffect, useState } from "react";
 type Props = {
   text: string;
   className?: string;
+  size?: "md" | "lg";
 };
 
-export const SpeakButton = ({ text, className }: Props) => {
+export const SpeakButton = ({ text, className, size = "md" }: Props) => {
   const [supported, setSupported] = useState(false);
 
   useEffect(() => {
@@ -31,11 +32,12 @@ export const SpeakButton = ({ text, className }: Props) => {
         speak(text);
       }}
       className={cn(
-        "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-b-4 border-edu-sky-edge bg-edu-sky text-edu-ink transition-colors hover:bg-edu-sky/80 lg:h-11 lg:w-11",
+        "flex shrink-0 items-center justify-center rounded-full border-b-4 border-edu-sky-edge bg-edu-sky text-edu-ink transition-colors hover:bg-edu-sky/80",
+        size === "lg" ? "h-16 w-16" : "h-10 w-10 lg:h-11 lg:w-11",
         className
       )}
     >
-      <Volume2 className="h-5 w-5" />
+      <Volume2 className={size === "lg" ? "h-8 w-8" : "h-5 w-5"} />
     </motion.button>
   );
 };

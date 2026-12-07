@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { ClerkLoaded, ClerkLoading, SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import { ClerkLoaded, ClerkLoading, SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
 import { Loader } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 export const Header = () => {
   return (
@@ -9,7 +10,7 @@ export const Header = () => {
       <div className="lg:max-w-screen-lg mx-auto flex items-center justify-between h-full">
         
         {/* Logo baseado no SÍMBOLO 5.jpg e Nome do App */}
-        <div className="flex items-center gap-x-3 cursor-pointer hover:opacity-90 transition-opacity">
+        <Link href="/" aria-label="Voltar para o início" className="flex items-center gap-x-3 hover:opacity-90 transition-opacity">
           <div className="relative h-10 w-10 sm:h-12 sm:w-12 overflow-hidden rounded-lg">
             <Image 
               src="/SÍMBOLO/SÍMBOLO 5.jpg" 
@@ -26,7 +27,7 @@ export const Header = () => {
             </h1>
             <p className="text-xs text-edu-ink/60">Leitura e alfabetização</p>
           </div>
-        </div>
+        </Link>
 
         {/* Autenticação */}
         <div className="flex items-center">
@@ -38,11 +39,9 @@ export const Header = () => {
               <UserButton afterSignOutUrl="/" />
             </SignedIn>
             <SignedOut>
-              <SignInButton mode="modal" forceRedirectUrl="/learn" signUpForceRedirectUrl="/learn">
-                <Button size="default" variant="ghost" className="text-neutral-600 font-bold hover:text-[#0026ff]">
-                  Entrar
-                </Button>
-              </SignInButton>
+              <Button size="lg" variant="primaryOutline" asChild>
+                <Link href="/entrar">Entrar</Link>
+              </Button>
             </SignedOut>
           </ClerkLoaded>
         </div>

@@ -9,7 +9,8 @@ import { cookies, headers } from "next/headers";
 import { createHash, randomBytes } from "node:crypto";
 
 const JANELA_MIN = 10;
-const MAX_FALHAS = 8;
+// Uma escola inteira costuma sair pelo MESMO IP: 8 erros somados travavam a turma toda. 30 em 10 min continua inofensivo (31^8 combinações).
+const MAX_FALHAS = 30;
 
 const ipHash = async () => {
   const h = await headers();
@@ -27,7 +28,7 @@ export const entrarComCodigo = async (codigo: string) => {
     .where(and(eq(loginFalhas.ipHash, ip), gt(loginFalhas.createdAt, desde)));
 
   if ((falhas?.n ?? 0) >= MAX_FALHAS) {
-    return { ok: false as const, erro: "Muitas tentativas. Espere alguns minutos e tente de novo." };
+    return { ok: false as const, erro: "Vamos esperar um pouquinho e tentar de novo. Se precisar, chame o professor." };
   }
 
   const registrarFalha = async () => {

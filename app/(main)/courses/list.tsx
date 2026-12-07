@@ -31,7 +31,7 @@ export const List = ({ courses, activeCourseId }: Props) => {
     }
 
     return (
-        <div className="pt-6 grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-4">
+        <div className="pt-6 grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-4">
             {courses.map((course) =>(
                 <Card
                 key={course.id}

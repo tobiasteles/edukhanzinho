@@ -11,6 +11,7 @@ import {
 } from "@/db/queries";
 import { redirect } from "next/navigation";
 import { Unit } from "./unit";
+import { ContinuarCard } from "./continuar-card";
 import { lessons, units as unitsSchema } from "@/db/schema";
 import Quests from "@/components/quests";
 import { LearnScenery } from "@/components/learn-scenery";
@@ -61,6 +62,11 @@ const LearnPage = async () => {
       </StickyWrapper>
       <FeedWrapper>
         <Header title={userProgress.activeCourse.title} />
+        <ContinuarCard
+          unitTitle={courseProgress.activeLesson?.units?.title}
+          lessonTitle={courseProgress.activeLesson?.title}
+          points={userProgress.points}
+        />
         {units.map((unit) => (
           <div key={unit.id} className="mb-10 text-lime-300">
             <Unit

@@ -5,6 +5,7 @@ import { SidebarItem } from "./sidebar-item";
 import { ClerkLoaded, ClerkLoading, UserButton } from "@clerk/nextjs";
 import { Loader } from "lucide-react";
 import { AlunoSair } from "./aluno-sair";
+import { NAV_ITENS } from "./nav-itens";
 
 type Props = {
   className?: string;
@@ -29,15 +30,12 @@ export const Sidebar = ({ className }: Props) => {
         </div>
       </div>
       </Link>
-      <div className="flex flex-col gap-y-2 flex-1">
-        <SidebarItem label="Aprenda" href="/learn" iconSrc="/learn.png" />
-        <SidebarItem label="Classificação" href="/leaderboard" iconSrc="/leaderboard.png" />
-        <SidebarItem label="Missões" href="/quests" iconSrc="/quest.png" />
-        <SidebarItem label="Revisão" href="/lesson/revisao" iconSrc="/brain.png" />
-        <SidebarItem label="Álbum" href="/album" iconSrc="/imageSrc/leao.png" />
-        <SidebarItem label="Personagem" href="/personagem" iconSrc="/face.png" />
+      <div className="flex flex-col gap-y-3 flex-1">
+        {NAV_ITENS.map((item) => (
+          <SidebarItem key={item.href} label={item.label} href={item.href} iconSrc={item.iconSrc} fala={item.fala} />
+        ))}
       </div>
-      <div className="p-4">
+      <div className="flex flex-col items-start gap-y-3 p-4">
         <ClerkLoading>
             <Loader className="h-5 w-5 text-muted-foreground animate-spin" />
         </ClerkLoading>
