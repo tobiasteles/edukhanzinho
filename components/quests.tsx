@@ -14,7 +14,7 @@ export const Quests = ({ points }: Props) => {
       <div className="flex items-center justify-between w-full space-y-2">
         <h3 className="font-bold text-lg">Missões</h3>
         <Link href="/quests">
-          <Button size="sm" variant="primary">
+          <Button size="default" variant="primary">
             Veja todas
           </Button>
         </Link>

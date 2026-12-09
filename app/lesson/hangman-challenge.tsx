@@ -45,6 +45,7 @@ export const HangmanChallenge = ({ options, status, revealed, onSolved, onFailed
       if (status !== "none" || reported.current) return;
       const b = base(letter);
       if (!/^[A-Z]$/.test(b)) return;
+      speak(b); // a criança ouve a letra que tocou
       setGuessed((prev) => (prev.includes(b) ? prev : [...prev, b]));
     },
     [status]
@@ -88,13 +89,13 @@ export const HangmanChallenge = ({ options, status, revealed, onSolved, onFailed
   const floating = solved || revealed;
 
   return (
-    <div className="flex w-full flex-col items-center gap-y-6">
+    <div className="flex w-full flex-col items-center gap-y-4 lg:gap-y-5">
       <div className="flex items-center gap-x-6">
         <motion.svg
           viewBox="0 0 200 230"
           role="img"
           aria-label={`Balão preso por ${remaining} cordas`}
-          className="h-48 w-40 lg:h-56 lg:w-48"
+          className="h-[20dvh] max-h-56 min-h-28"
           animate={{ y: floating ? -16 : 0 }}
           transition={{ type: "spring", stiffness: 60, damping: 10 }}
         >
@@ -120,8 +121,8 @@ export const HangmanChallenge = ({ options, status, revealed, onSolved, onFailed
 
         <div className="flex flex-col items-center gap-y-3">
           {hint?.imageSrc && (
-            <div className="relative h-28 w-28 lg:h-36 lg:w-36">
-              <Image src={hint.imageSrc} alt="Figura da palavra" fill className="object-contain" />
+            <div className="relative h-[14dvh] max-h-36 min-h-20 w-[14dvh] max-w-36 min-w-20">
+              <Image src={hint.imageSrc} alt="Figura da palavra" fill sizes="144px" className="object-contain" />
             </div>
           )}
           {hint?.audioSrc && (
@@ -130,12 +131,12 @@ export const HangmanChallenge = ({ options, status, revealed, onSolved, onFailed
               onClick={playWord}
               whileTap={{ scale: 0.9 }}
               aria-label="Ouvir a palavra"
-              className="flex h-14 w-14 items-center justify-center rounded-full border-b-4 border-edu-sky-edge bg-edu-sky text-edu-ink"
+              className="flex h-16 w-16 items-center justify-center rounded-full border-b-4 border-edu-sky-edge bg-edu-sky text-edu-ink"
             >
-              <Volume2 className="h-7 w-7" />
+              <Volume2 className="size-8" />
             </motion.button>
           )}
-          <span className="rounded-2xl bg-edu-sun/25 px-3 py-1 font-ui font-semibold text-edu-sun-ink">Cordas: {remaining}</span>
+          <span className="rounded-2xl bg-edu-sun/25 px-4 py-1.5 font-ui text-lg font-semibold text-edu-sun-ink">Cordas: {remaining}</span>
         </div>
       </div>
 
@@ -157,7 +158,7 @@ export const HangmanChallenge = ({ options, status, revealed, onSolved, onFailed
         })}
       </div>
 
-      <div className="flex max-w-2xl flex-wrap justify-center gap-1.5 lg:gap-2" aria-label="Teclado de letras">
+      <div className="grid w-full max-w-3xl grid-cols-6 gap-1.5 sm:grid-cols-9 lg:grid-cols-[repeat(13,minmax(0,1fr))]" aria-label="Teclado de letras">
         {ALPHABET.map((c) => {
           const used = guessed.includes(c);
           const hit = used && isHit(c);
@@ -169,7 +170,7 @@ export const HangmanChallenge = ({ options, status, revealed, onSolved, onFailed
               whileTap={{ scale: 0.9 }}
               onClick={() => guess(c)}
               className={cn(
-                "flex h-10 w-10 items-center justify-center rounded-xl border-2 border-b-4 font-read text-xl lg:h-12 lg:w-12 lg:text-2xl",
+                "flex h-14 w-full items-center justify-center rounded-xl border-2 border-b-4 font-read text-2xl font-bold",
                 !used && "border-edu-line bg-white text-edu-ink hover:bg-edu-cream",
                 hit && "border-edu-green bg-edu-green-soft text-edu-green-edge",
                 used && !hit && "border-edu-coral bg-edu-coral-soft text-edu-coral-edge"

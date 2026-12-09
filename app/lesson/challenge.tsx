@@ -27,8 +27,8 @@ export const Challenge = ({
 }: Props) => {
 return (
     <div className={cn(
-        "grid auto-rows-fr gap-4 lg:gap-6", type === "ASSIST" && "grid-cols-1",
-        type === "SELECT" && "grid-cols-1 sm:grid-cols-2 xl:grid-cols-3",
+        "grid auto-rows-fr gap-3 lg:gap-5", type === "ASSIST" && "grid-cols-1",
+        type === "SELECT" && "grid-cols-2 lg:grid-cols-3",
     )}>
         {options.filter((o) => !hiddenOptions?.includes(o.id)).map((option, i) => (
             <motion.div

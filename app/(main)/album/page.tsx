@@ -1,6 +1,7 @@
 import { FeedWrapper } from "@/components/feed-wrapper";
 import { StickyWrapper } from "@/components/sticky-wrapper";
 import { UserProgress } from "@/components/user-progress";
+import { SpeakButton } from "@/components/speak-button";
 import { Progress } from "@/components/ui/progress";
 import { getUserProgress, getUserStickers } from "@/db/queries";
 import catalogo from "@/lib/stickers-catalogo.json";
@@ -25,15 +26,21 @@ const AlbumPage = async () => {
       </StickyWrapper>
       <FeedWrapper>
         <div className="flex w-full flex-col items-center">
-          <h1 className="my-4 text-center font-ui text-2xl font-semibold text-edu-ink">Meu Álbum de Figurinhas</h1>
+          <div className="my-4 flex items-center gap-x-3">
+            <h1 className="text-center font-ui text-3xl font-semibold text-edu-ink">Meu álbum</h1>
+            <SpeakButton
+              size="lg"
+              text={`Meu álbum. Você tem ${collected} de ${items.length} figurinhas. Acerte as atividades com a figura para ganhar figurinhas. Com 3 estrelas, você domina a palavra!`}
+            />
+          </div>
           <p className="mb-4 text-center font-ui text-lg text-edu-ink/70">
-            Acerte atividades com a figura para ganhar a figurinha. Com 3 estrelas, você domina a palavra!
+            Acerte as atividades com a figura para ganhar figurinhas. Com 3 estrelas, você domina a palavra!
           </p>
           <div className="mb-6 w-full max-w-md">
-            <p className="mb-1 text-center font-ui font-semibold text-edu-ink">
+            <p className="mb-2 text-center font-ui text-2xl font-semibold text-edu-ink">
               {collected} de {items.length} figurinhas
             </p>
-            <Progress value={items.length ? (collected / items.length) * 100 : 0} className="h-4" />
+            <Progress value={items.length ? (collected / items.length) * 100 : 0} className="h-6" />
           </div>
           <AlbumGrid items={items} />
         </div>

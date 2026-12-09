@@ -72,7 +72,7 @@ export const AppPreviewSection = () => {
                 <h3 className="font-ui text-lg font-semibold text-edu-ink">Missões</h3>
                 <span className="rounded-full bg-edu-blue px-3 py-1 font-ui text-xs font-semibold text-white">VEJA TODAS</span>
               </div>
-              {[["Ganhe 50 XP", 100], ["Ganhe 500 XP", 40], ["Ganhe 5.000 XP", 8]].map(([label, value]) => (
+              {[["Junte 50 estrelas", 100], ["Junte 500 estrelas", 40], ["Junte 5.000 estrelas", 8]].map(([label, value]) => (
                 <div key={label} className="mb-4 flex items-center gap-3 last:mb-0">
                   <Star className="h-9 w-9 shrink-0 rounded-full border-2 border-edu-ink p-1.5 text-edu-ink" />
                   <div className="w-full">

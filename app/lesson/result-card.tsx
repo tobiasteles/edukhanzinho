@@ -26,7 +26,7 @@ return (
           variant === "points" && "bg-edu-sun text-edu-sun-ink"
         )
       }>
-        {variant === "hearts" ? "Vidas" : "XP Total"}
+        {variant === "hearts" ? "Vidas" : "Estrelas"}
       </div>
       <div className={cn(
         "rounded-2xl bg-white items-center flex justify-center p-6 font-bold text-lg",

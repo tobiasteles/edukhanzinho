@@ -1,6 +1,7 @@
 import { FeedWrapper } from "@/components/feed-wrapper";
 import { StickyWrapper } from "@/components/sticky-wrapper";
 import { UserProgress } from "@/components/user-progress";
+import { SpeakButton } from "@/components/speak-button";
 import { getAvatarData, getUserProgress } from "@/db/queries";
 import { redirect } from "next/navigation";
 import { AvatarEditor } from "./avatar-editor";
@@ -21,7 +22,10 @@ const PersonagemPage = async () => {
       </StickyWrapper>
       <FeedWrapper>
         <div className="flex w-full flex-col items-center">
-          <h1 className="my-4 text-center font-ui text-2xl font-semibold text-edu-ink">Meu Personagem</h1>
+          <div className="my-4 flex items-center gap-x-3">
+            <h1 className="text-center font-ui text-3xl font-semibold text-edu-ink">Meu bichinho</h1>
+            <SpeakButton size="lg" text="Meu bichinho. Faça atividades para ganhar peças novas e vista o seu bichinho!" />
+          </div>
           <p className="mb-6 text-center font-ui text-lg text-edu-ink/70">
             Faça atividades para ganhar peças novas e vista o seu bichinho!
           </p>

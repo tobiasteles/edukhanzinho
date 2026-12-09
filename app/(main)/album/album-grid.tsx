@@ -10,7 +10,10 @@ type Item = { key: string; nome: string; imagem: string; times: number };
 
 export const AlbumGrid = ({ items }: { items: Item[] }) => {
   const play = (item: Item) => {
-    if (item.times === 0) return;
+    if (item.times === 0) {
+      speak("Ainda não! Acerte as atividades com essa figura para ganhar a figurinha.");
+      return;
+    }
     // toca o áudio real da palavra; se o arquivo não existir, a voz do navegador diz o nome
     new Audio(`/audioSrc/${item.key}.mp3`).play().catch(() => speak(item.nome));
   };
@@ -24,25 +27,25 @@ export const AlbumGrid = ({ items }: { items: Item[] }) => {
             <button
               type="button"
               onClick={() => play(item)}
-              disabled={!got}
               aria-label={got ? `Figurinha ${item.nome}` : "Figurinha ainda escondida"}
               className={cn(
-                "flex w-full flex-col items-center gap-y-2 rounded-3xl border-2 border-b-[6px] p-3",
+                "flex w-full flex-col items-center gap-y-2 rounded-3xl border-2 border-b-[6px] p-3 outline-none focus-visible:ring-4 focus-visible:ring-edu-blue/30",
                 got ? "border-edu-line bg-white" : "border-edu-line bg-edu-cream"
               )}
             >
-              <div className="relative h-24 w-24 lg:h-28 lg:w-28">
+              <div className="relative h-28 w-28 lg:h-32 lg:w-32">
                 <Image
                   src={item.imagem}
                   alt={got ? item.nome : "Figurinha escondida"}
                   fill
+                  sizes="128px"
                   className={cn("object-contain", !got && "opacity-20 brightness-0")}
                 />
               </div>
-              <p className="font-ui text-lg font-semibold text-edu-ink">{got ? item.nome : "?"}</p>
+              <p className="font-ui text-xl font-semibold text-edu-ink">{got ? item.nome : "?"}</p>
               <div className="flex gap-x-1" aria-label={`${item.times} de 3 estrelas`}>
                 {[1, 2, 3].map((n) => (
-                  <Star key={n} className={cn("h-5 w-5", item.times >= n ? "fill-edu-sun text-edu-sun-edge" : "text-edu-line")} />
+                  <Star key={n} className={cn("size-6", item.times >= n ? "fill-edu-sun text-edu-sun-edge" : "text-edu-line")} />
                 ))}
               </div>
             </button>

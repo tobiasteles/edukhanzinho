@@ -109,7 +109,11 @@ export const Quiz = ({
 
   const finished = !challenge;
   useEffect(() => {
-    if (finished) celebrateFinish();
+    if (!finished) return;
+    celebrateFinish();
+    // espera o som da tela final terminar para a voz não atropelar
+    const t = autoRead ? setTimeout(() => speak("Bom trabalho! Lição concluída!"), 1500) : undefined;
+    return () => clearTimeout(t);
   }, [finished]);
 
   // para a voz ao trocar de pergunta ou sair da lição
@@ -132,6 +136,13 @@ export const Quiz = ({
     );
     return () => clearTimeout(t);
   }, [challenge?.id, autoRead]);
+
+  // fala o resultado: o texto do rodapé é o mesmo que a voz diz (a forca já fala a palavra sozinha)
+  useEffect(() => {
+    if (!autoRead || !challenge) return;
+    if (status === "correct" && !isHangman) speak("Muito bem!");
+    else if (status === "wrong" && !revealed) speak("Quase! Tente de novo.");
+  }, [status, revealed]);
 
   const onNext = () => {
     setActiveIndex((current) => current + 1);
@@ -333,9 +344,12 @@ export const Quiz = ({
             height={100}
             width={100}
           />
-          <h1 className="font-ui text-2xl lg:text-4xl font-semibold text-edu-ink">
-            Bom trabalho! <br /> Lição concluída!
-          </h1>
+          <div className="flex items-center gap-x-3">
+            <h1 className="font-ui text-2xl lg:text-4xl font-semibold text-edu-ink">
+              Bom trabalho! <br /> Lição concluída!
+            </h1>
+            <SpeakButton size="lg" text="Bom trabalho! Lição concluída!" />
+          </div>
           <div className="flex items-center gap-x-4 w-full">
             <ResultCard variant="points" value={challenges.length * 100} />
           </div>
@@ -363,7 +377,7 @@ export const Quiz = ({
         onToggleAutoRead={toggleAutoRead}
       />
       <div className="flex-1 min-h-0 overflow-y-auto">
-        <div className="min-h-full flex items-center justify-center py-6 lg:py-8">
+        <div className="min-h-full flex items-center justify-center py-3 lg:py-4">
           <AnimatePresence mode="wait">
             <motion.div
               key={challenge.id}
@@ -372,21 +386,21 @@ export const Quiz = ({
               exit={{ opacity: 0, x: -48 }}
               transition={{ duration: 0.25 }}
               style={{ zoom: equipped?.face === "oculos" ? 1.2 : 1 }} // poder dos Óculos: letras maiores
-              className="lg:min-h-[350px] max-w-4xl w-full px-6 lg:px-0 flex flex-col gap-y-8 lg:gap-y-10 mx-auto items-center"
+              className="max-w-4xl w-full px-4 lg:px-0 flex flex-col gap-y-4 lg:gap-y-6 mx-auto items-center"
             >
               <div className="flex items-center gap-x-3">
-                <SpeakButton text={title} />
-                <h1 className="font-read text-xl lg:text-3xl text-center lg:text-start font-bold text-edu-ink">
+                <SpeakButton text={title} size="lg" />
+                <h1 className="font-read text-2xl lg:text-4xl text-center lg:text-start font-bold text-edu-ink">
                   {title}
                 </h1>
               </div>
               <div className="flex flex-wrap justify-center gap-3">
-                <Button variant="sun" onClick={onUsePena} disabled={!canPena}>
-                  <Feather className="h-5 w-5" /> Pena da dica ({penas})
+                <Button variant="sun" size="lg" onClick={onUsePena} disabled={!canPena}>
+                  <Feather className="size-6" /> Pena da dica ({penas})
                 </Button>
                 {isHangman && (
-                  <Button variant="sun" onClick={onUseCorda} disabled={!canCorda}>
-                    <LifeBuoy className="h-5 w-5" /> Corda extra ({cordas})
+                  <Button variant="sun" size="lg" onClick={onUseCorda} disabled={!canCorda}>
+                    <LifeBuoy className="size-6" /> Corda extra ({cordas})
                   </Button>
                 )}
               </div>

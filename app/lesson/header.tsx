@@ -17,12 +17,16 @@ export const Header = ({
     const { open } = useExitModal();
 
     return (
-        <header className="lg:pt-[50px] pt-[20px] px-10 flex gap-x-7 items-center justify-between max-w-[1140px] mx-auto w-full ">
-            <X
+        <header className="mx-auto flex w-full max-w-[1140px] shrink-0 items-center justify-between gap-x-4 px-4 pt-3 lg:gap-x-7 lg:px-10 lg:pt-4">
+            <button
+            type="button"
             onClick={open}
-            className="h-7 w-7 shrink-0 text-edu-ink/40 hover:text-edu-coral transition cursor-pointer"
-            />
-            <Progress value={percentage} className="h-4" />
+            aria-label="Sair da lição"
+            className="flex size-14 shrink-0 items-center justify-center rounded-2xl text-edu-ink/60 outline-none transition hover:bg-edu-coral-soft hover:text-edu-coral-edge focus-visible:ring-4 focus-visible:ring-edu-blue/30"
+            >
+                <X className="size-8" strokeWidth={3} />
+            </button>
+            <Progress value={percentage} className="h-5" />
             <button
             type="button"
             onClick={onToggleAutoRead}
@@ -30,11 +34,11 @@ export const Header = ({
             aria-label={autoRead ? "Desligar a leitura automática" : "Ligar a leitura automática"}
             title="Ler sozinho"
             className={cn(
-                "flex shrink-0 items-center gap-x-2 rounded-2xl px-3 py-1 font-ui font-semibold transition-colors",
+                "flex h-14 shrink-0 items-center gap-x-2 rounded-2xl px-4 font-ui font-semibold outline-none transition-colors focus-visible:ring-4 focus-visible:ring-edu-blue/30",
                 autoRead ? "bg-edu-sky-soft text-edu-blue" : "bg-edu-cream text-edu-ink/50"
             )}
             >
-                {autoRead ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
+                {autoRead ? <Volume2 className="size-7" /> : <VolumeX className="size-7" />}
                 <span className="hidden sm:inline">Ler sozinho</span>
             </button>
         </header>

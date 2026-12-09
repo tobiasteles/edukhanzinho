@@ -4,7 +4,8 @@ import { challengeOptions } from "@/db/schema";
 import { speak } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { Volume2 } from "lucide-react";
+import { Delete, Volume2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { useMemo } from "react";
 
@@ -55,11 +56,11 @@ export const BuildChallenge = ({ options, built, onChange, status, revealed, dis
   };
 
   return (
-    <div className="flex w-full flex-col items-center gap-y-8">
+    <div className="flex w-full flex-col items-center gap-y-4 lg:gap-y-6">
       <div className="flex items-center gap-x-4">
         {hint?.imageSrc && (
-          <div className="relative h-32 w-32 lg:h-44 lg:w-44">
-            <Image src={hint.imageSrc} alt="Figura da palavra" fill className="object-contain" />
+          <div className="relative h-[16dvh] max-h-44 min-h-24 w-[16dvh] max-w-44 min-w-24">
+            <Image src={hint.imageSrc} alt="Figura da palavra" fill sizes="176px" className="object-contain" />
           </div>
         )}
         {hint?.audioSrc && (
@@ -104,6 +105,13 @@ export const BuildChallenge = ({ options, built, onChange, status, revealed, dis
           );
         })}
       </div>
+
+      {built.length > 0 && !disabled && (
+        <Button type="button" size="lg" variant="dangerOutline" onClick={() => onChange(built.slice(0, -1))}>
+          <Delete className="size-6" aria-hidden />
+          Apagar
+        </Button>
+      )}
 
       <div className="flex flex-wrap justify-center gap-2 lg:gap-3">
         {tiles.map((o) => {
