@@ -1,3 +1,4 @@
+import { getAlunoDaSessao } from "@/lib/sessao";
 import { auth } from "@clerk/nextjs/server";
 
 const adminIds = [
@@ -14,7 +15,7 @@ const adminIds = [
 
 export const isAdmin = async () => {
   const { userId } = await auth();
-  if (!userId) {
+  if (!userId || (await getAlunoDaSessao())) {
     return false;
   }
 

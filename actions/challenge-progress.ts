@@ -1,7 +1,7 @@
 "use server";
 
 import db from "@/db/drizzle";
-import { getUserProgress, getUserSubscription } from "@/db/queries";
+import { getUserProgress } from "@/db/queries";
 import { challengeOptions, challengeProgress, challenges, userProgress, userStickers } from "@/db/schema";
 import catalogo from "@/lib/stickers-catalogo.json";
 import { syncSupplies } from "@/lib/supplies";
@@ -25,7 +25,6 @@ export const upsertChallengeProgress = async (challengeId: number, answer: numbe
   }
 
   const currentUserProgress = await getUserProgress();
-  const userSubscription = await getUserSubscription();
  
   if (!currentUserProgress) {
     throw new Error("Progresso do usuário não encontrado");

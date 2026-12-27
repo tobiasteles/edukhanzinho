@@ -11,7 +11,6 @@ import { challengeProgress, challenges, userProgress } from "@/db/schema";
 import { getIdentidade, getSessionUserId } from "@/lib/sessao";
 import { and, eq, gte, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 
 
 

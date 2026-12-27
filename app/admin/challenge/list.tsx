@@ -6,6 +6,7 @@ import {
   SelectField,
   TextField,
 } from "react-admin";
+import { TIPOS_DE_QUESTAO } from "../tipos";
 
 export const ChallengeList = () => {
   return (
@@ -13,27 +14,7 @@ export const ChallengeList = () => {
       <Datagrid rowClick="edit">
         <TextField source="id" />
         <TextField source="question" />
-        <SelectField 
-        source="type"
-        choices={[
-          {
-            id: "SELECT",
-            name: "SELECT"
-          },
-          {
-            id: "ASSIST",
-            name: "ASSIST"
-          },
-          {
-            id: "BUILD",
-            name: "Montar a palavra"
-          },
-          {
-            id: "HANGMAN",
-            name: "Forca do balão"
-          }
-        ]}
-        />
+        <SelectField source="type" choices={TIPOS_DE_QUESTAO} />
         <ReferenceField source="lessonId" reference="lessons" />
         <NumberField source="order" />
       </Datagrid>

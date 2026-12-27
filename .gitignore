@@ -20,6 +20,11 @@
 # production
 /build
 
+# playwright
+/test-results/
+/playwright-report/
+/tests/e2e/.dados.json
+
 # misc
 .DS_Store
 *.pem

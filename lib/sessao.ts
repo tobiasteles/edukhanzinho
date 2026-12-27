@@ -31,15 +31,19 @@ export const getAlunoDaSessao = cache(async () => {
 });
 
 export const getSessionUserId = cache(async (): Promise<string | null> => {
-  const { userId } = await auth();
-  if (userId) return userId;
-
+  // a sessão do aluno vem PRIMEIRO: em computador compartilhado o professor pode continuar logado no Clerk
   const aluno = await getAlunoDaSessao();
-  return aluno ? idDoAluno(aluno.id) : null;
+  if (aluno) return idDoAluno(aluno.id);
+
+  const { userId } = await auth();
+  return userId;
 });
 
 // Nome e imagem para o perfil: do Clerk (adultos) ou o apelido de bichinho (alunos, nunca nome real nem foto).
 export const getIdentidade = cache(async () => {
+  const aluno = await getAlunoDaSessao();
+  if (aluno) return { userId: idDoAluno(aluno.id), nome: aluno.apelido, imagem: "/user.png" };
+
   const { userId } = await auth();
 
   if (userId) {
@@ -47,6 +51,5 @@ export const getIdentidade = cache(async () => {
     return user ? { userId, nome: user.firstName || "User", imagem: user.imageUrl || "/user.png" } : null;
   }
 
-  const aluno = await getAlunoDaSessao();
-  return aluno ? { userId: idDoAluno(aluno.id), nome: aluno.apelido, imagem: "/user.png" } : null;
+  return null;
 });

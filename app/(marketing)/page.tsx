@@ -1,10 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Pulsar } from "@/components/pulsar";
 import { SpeakButton } from "@/components/speak-button";
-import { COOKIE_SESSAO } from "@/lib/sessao";
+import { getAlunoDaSessao } from "@/lib/sessao";
 import { ClerkLoaded, ClerkLoading, SignedIn, SignedOut, SignInButton, SignUpButton } from "@clerk/nextjs";
-import { Play } from "lucide-react";
-import { cookies } from "next/headers";
+import { getTeacher } from "@/lib/professor";
+import { GraduationCap, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ParallaxWorldSection } from "@/components/landing/parallax-world-section";
@@ -13,11 +13,11 @@ import { AppPreviewSection } from "@/components/landing/app-preview-section";
 const FALA_INICIAL = "Edukhanzinho. Aprenda a ler e a escrever brincando. Toque no botão verde para jogar.";
 
 // A única ação principal da tela: botão verde, enorme, que "respira".
-const BotaoGrande = ({ href, rotulo }: { href: string; rotulo: string }) => (
+const BotaoGrande = ({ href, rotulo, professor }: { href: string; rotulo: string; professor?: boolean }) => (
   <Pulsar className="w-full">
     <Button size="xl" variant="secondary" className="w-full" asChild>
       <Link href={href}>
-        <Play className="size-8 fill-current" aria-hidden />
+        {professor ? <GraduationCap className="size-8" aria-hidden /> : <Play className="size-8 fill-current" aria-hidden />}
         {rotulo}
       </Link>
     </Button>
@@ -25,7 +25,9 @@ const BotaoGrande = ({ href, rotulo }: { href: string; rotulo: string }) => (
 );
 
 export default async function Home() {
-  const alunoLogado = (await cookies()).has(COOKIE_SESSAO);
+  // confere no banco: um cookie vencido não pode mostrar "Continuar"
+  const alunoLogado = !!(await getAlunoDaSessao().catch(() => null));
+  const professor = alunoLogado ? null : await getTeacher().catch(() => null);
 
   return (
     <>
@@ -67,7 +69,11 @@ export default async function Home() {
                   <BotaoGrande href="/entrar" rotulo="Jogar" />
                 </SignedOut>
                 <SignedIn>
-                  <BotaoGrande href="/learn" rotulo="Continuar" />
+                  {professor ? (
+                    <BotaoGrande href="/professor" rotulo="Minhas turmas" professor />
+                  ) : (
+                    <BotaoGrande href="/learn" rotulo="Continuar" />
+                  )}
                 </SignedIn>
               </ClerkLoaded>
 
@@ -76,10 +82,10 @@ export default async function Home() {
                   <div className="flex w-full flex-col items-center gap-y-3 rounded-3xl border-2 border-edu-line bg-white/60 p-4">
                     <p className="font-ui text-sm font-semibold text-edu-ink/70">Professor ou responsável</p>
                     <div className="flex w-full flex-col gap-3">
-                      <SignInButton mode="modal" forceRedirectUrl="/learn" signUpForceRedirectUrl="/learn">
+                      <SignInButton mode="modal" forceRedirectUrl="/" signUpForceRedirectUrl="/">
                         <Button size="lg" variant="primaryOutline" className="w-full">Já tenho conta</Button>
                       </SignInButton>
-                      <SignUpButton mode="modal" forceRedirectUrl="/learn" signInForceRedirectUrl="/learn">
+                      <SignUpButton mode="modal" forceRedirectUrl="/" signInForceRedirectUrl="/">
                         <Button size="lg" variant="primaryOutline" className="w-full">Criar conta</Button>
                       </SignUpButton>
                     </div>

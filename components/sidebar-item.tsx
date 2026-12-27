@@ -21,11 +21,11 @@ export const SidebarItem = ({ label, iconSrc, href, fala }: Props) => {
     <div className="flex items-center gap-x-2">
       <Button
         variant={active ? "sidebarOutline" : "sidebar"}
-        className="h-16 flex-1 justify-start whitespace-normal px-3 text-left text-base leading-tight"
+        className="h-16 min-w-0 flex-1 justify-start whitespace-normal px-3 text-left text-base leading-tight"
         asChild
       >
         <Link href={href} aria-current={active ? "page" : undefined}>
-          <Image src={iconSrc} alt="" className="mr-3 shrink-0" height={40} width={40} />
+          <Image src={iconSrc} alt="" className="mr-2 shrink-0" height={36} width={36} />
           {label}
         </Link>
       </Button>

@@ -28,6 +28,9 @@ const PainelPage = async ({ params }: { params: Promise<{ turmaId: string }> }) 
   if (!painel) redirect("/professor");
 
   const maior = Math.max(1, ...painel.dificeis.map((d) => d.n));
+  // quem precisa de atenção aparece primeiro
+  const ORDEM: Record<Situacao, number> = { dificuldade: 0, parado: 1, "sem-atividade": 2, bem: 3 };
+  const linhas = [...painel.linhas].sort((a, b) => ORDEM[a.situacao] - ORDEM[b.situacao]);
 
   return (
     <div className="relative z-10 mx-auto flex max-w-4xl flex-col gap-y-6 px-6 pb-10 font-ui">
@@ -45,7 +48,10 @@ const PainelPage = async ({ params }: { params: Promise<{ turmaId: string }> }) 
           ["Atividades concluídas", painel.resumo.atividades],
           ["Precisam de atenção", painel.resumo.atencao],
         ].map(([rotulo, valor]) => (
-          <div key={rotulo} className="rounded-2xl border-2 border-b-4 border-edu-line bg-white p-4 text-center">
+          <div
+            key={rotulo}
+            className={`rounded-2xl border-2 border-b-4 p-4 text-center ${rotulo === "Precisam de atenção" && Number(valor) > 0 ? "border-edu-coral bg-edu-coral-soft" : "border-edu-line bg-white"}`}
+          >
             <p className="text-3xl font-semibold text-edu-ink">{valor}</p>
             <p className="text-sm text-edu-ink/70">{rotulo}</p>
           </div>
@@ -59,11 +65,11 @@ const PainelPage = async ({ params }: { params: Promise<{ turmaId: string }> }) 
         <div className="flex flex-col gap-2">
           {painel.dificeis.map((d) => (
             <div key={d.habilidade} className="flex items-center gap-3">
-              <span className="w-40 shrink-0 font-semibold text-edu-ink">{rotuloHabilidade(d.habilidade)}</span>
+              <span className="w-28 shrink-0 font-semibold text-edu-ink sm:w-40">{rotuloHabilidade(d.habilidade)}</span>
               <div className="h-4 flex-1 rounded-full bg-edu-coral-soft">
                 <div className="h-4 rounded-full bg-edu-coral" style={{ width: `${(d.n / maior) * 100}%` }} />
               </div>
-              <span className="w-28 shrink-0 text-right text-sm text-edu-ink/70">
+              <span className="w-24 shrink-0 text-right text-xs text-edu-ink/70 sm:w-28 sm:text-sm">
                 {d.n} erros · {d.alunos} aluno(s)
               </span>
             </div>
@@ -77,7 +83,7 @@ const PainelPage = async ({ params }: { params: Promise<{ turmaId: string }> }) 
           &quot;Com dificuldade&quot; = {LIMITE_ERROS_SEMANA} ou mais erros na última semana. &quot;Parado&quot; = sem atividade há mais de 7 dias.
         </p>
         {painel.linhas.length === 0 && <p className="text-edu-ink/70">Esta turma ainda não tem alunos.</p>}
-        {painel.linhas.map((l) => (
+        {linhas.map((l) => (
           <div key={l.id} className="flex flex-wrap items-center gap-4 rounded-2xl border-2 border-b-4 border-edu-line bg-white px-4 py-3">
             <Avatar look={{ animal: l.animal }} size={44} />
             <div className="min-w-[150px] flex-1">

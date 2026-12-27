@@ -1,12 +1,15 @@
 // Leitura de dados do professor (só servidor). Cada função confere o dono dos dados.
 import db from "@/db/drizzle";
 import { classStudents, classes, teachers } from "@/db/schema";
+import { getAlunoDaSessao } from "@/lib/sessao";
 import { auth } from "@clerk/nextjs/server";
 import { and, count, eq } from "drizzle-orm";
 
 export const getTeacher = async () => {
   const { userId } = await auth();
   if (!userId) return null;
+  // criança jogando neste navegador: a área do professor (nomes e códigos) fica fechada até ela sair
+  if (await getAlunoDaSessao()) return null;
   const [teacher] = await db.select().from(teachers).where(eq(teachers.userId, userId));
   return teacher ?? null;
 };

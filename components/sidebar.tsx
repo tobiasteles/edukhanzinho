@@ -3,19 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { SidebarItem } from "./sidebar-item";
 import { ClerkLoaded, ClerkLoading, UserButton } from "@clerk/nextjs";
-import { Loader } from "lucide-react";
+import { GraduationCap, Loader } from "lucide-react";
+import { Button } from "./ui/button";
 import { AlunoSair } from "./aluno-sair";
 import { NAV_ITENS } from "./nav-itens";
 
 type Props = {
   className?: string;
+  isTeacher?: boolean;
 };
 
-export const Sidebar = ({ className }: Props) => {
+export const Sidebar = ({ className, isTeacher }: Props) => {
   return (
     <div
       className={cn(
-        "flex bg-white h-full lg:w-[256px] lg:fixed left-0 top-0 px-4 border-r-2 flex-col",
+        "flex bg-white h-full lg:w-[256px] lg:fixed left-0 top-0 px-4 border-r-2 border-edu-line flex-col",
         className
       )}
     >
@@ -36,6 +38,14 @@ export const Sidebar = ({ className }: Props) => {
         ))}
       </div>
       <div className="flex flex-col items-start gap-y-3 p-4">
+        {isTeacher && (
+          <Button variant="primaryOutline" className="w-full justify-start" asChild>
+            <Link href="/professor">
+              <GraduationCap className="size-6" aria-hidden />
+              Painel do professor
+            </Link>
+          </Button>
+        )}
         <ClerkLoading>
             <Loader className="h-5 w-5 text-muted-foreground animate-spin" />
         </ClerkLoading>

@@ -53,8 +53,8 @@ export const AvatarEditor = ({ initial, stats }: Props) => {
 
   const save = () => {
     const snap = snapshot(animal, equip);
-    startTransition(() => {
-      saveAvatar({ animal, ...equip })
+    startTransition(async () => {
+      await saveAvatar({ animal, ...equip })
         .then(() => {
           setSaved(snap);
           toast.success("Personagem salvo!");

@@ -51,8 +51,8 @@ export const AlunoSair = () => {
               className="w-full"
               disabled={pending}
               onClick={() =>
-                start(() => {
-                  sairAluno().then(() => {
+                start(async () => {
+                  await sairAluno().then(() => {
                     window.location.href = "/";
                   });
                 })

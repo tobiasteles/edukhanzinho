@@ -16,7 +16,7 @@ import {
 import { gerarApelido } from "@/lib/apelidos";
 import { ANIMALS } from "@/lib/avatar-catalogo";
 import { cifrarCodigo, gerarCodigo, hashCodigo } from "@/lib/codigo";
-import { idDoAluno } from "@/lib/sessao";
+import { getAlunoDaSessao, idDoAluno } from "@/lib/sessao";
 import { auth } from "@clerk/nextjs/server";
 import { and, count, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
@@ -28,7 +28,7 @@ const MAX_POR_VEZ = 30;
 // Área do professor: só adultos logados no Clerk E cadastrados como professores.
 const exigirProfessor = async () => {
   const { userId } = await auth();
-  if (!userId) throw new Error("Não autorizado");
+  if (!userId || (await getAlunoDaSessao())) throw new Error("Não autorizado");
   const [teacher] = await db.select().from(teachers).where(eq(teachers.userId, userId));
   if (!teacher) throw new Error("Acesso restrito a professores");
   return userId;

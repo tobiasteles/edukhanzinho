@@ -17,12 +17,14 @@ import { ChallengeEdit } from "./challenge/edit";
 import { ChallengeOptionList } from "./challengeOption/list";
 import { ChallengeOptionCreate } from "./challengeOption/create";
 import { ChallengeOptionEdit } from "./challengeOption/edit";
+import { Dashboard } from "./dashboard";
+import { i18nProvider } from "./i18n";
 
 const dataProvider = simpleRestProvider("/api");
 
 const App = () => {
   return (
-    <Admin dataProvider={dataProvider}>
+    <Admin dataProvider={dataProvider} i18nProvider={i18nProvider} dashboard={Dashboard} title="Edukhanzinho · Cadastro">
       <Resource
         name="courses"
         list={CourseList}

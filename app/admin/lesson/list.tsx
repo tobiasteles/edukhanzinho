@@ -13,7 +13,7 @@ export const LessonList = () => {
         <TextField source="id" />
         <TextField source="title" />
         <ReferenceField source="unitId" reference="units">
-          <TextField source="question" />
+          <TextField source="title" />
         </ReferenceField>
         <NumberField source="order" />
       </Datagrid>

@@ -9,6 +9,10 @@ const sql = neon(process.env.DATABASE_URL!);
 const db = drizzle(sql, { schema });
 
 const main = async () => {
+  if (!process.argv.includes("--apagar-tudo")) {
+    console.error("ATENÇÃO: este script APAGA cursos e progresso. Se for isso mesmo: npm run db:reset -- --apagar-tudo");
+    process.exit(1);
+  }
   try {
     console.log("Resetting the database");
     await db.delete(schema.courses);

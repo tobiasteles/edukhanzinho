@@ -16,7 +16,16 @@ type Props = {
 };
 
 export const Footer = ({ onCheck, status, disabled, lessonId, revealed }: Props) => {
-  useKey("Enter", onCheck, {}, [onCheck]);
+  // Enter respeita o botão desabilitado; com um botão focado o clique nativo já resolve (sem disparar 2 vezes)
+  useKey(
+    "Enter",
+    (e) => {
+      if (disabled || (e.target as HTMLElement | null)?.tagName === "BUTTON") return;
+      onCheck();
+    },
+    {},
+    [onCheck, disabled]
+  );
 
   const mensagemErro = revealed ? "Veja a resposta certa em verde!" : "Quase! Tente de novo.";
 

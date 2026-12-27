@@ -1,7 +1,7 @@
 "use client";
 
 import { challengeOptions, challenges, userSubscription } from "@/db/schema";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Header } from "./header";
 import { QuestionBubble } from "./question-bubble";
 import { Challenge } from "./challenge";
@@ -69,6 +69,8 @@ export const Quiz = ({
     src: "/incorrect.wav",
   });
   const [pending, startTransition] = useTransition();
+  const enviando = useRef(false); // evita gravar a mesma resposta (ou gastar o mesmo item) duas vezes
+  const [tentativa, setTentativa] = useState(0); // recria a forca se a gravação falhar
 
   const [lessonId] = useState(initialLessonId);
 
@@ -170,9 +172,10 @@ export const Quiz = ({
   const canCorda = status === "none" && !pending && cordas > 0 && isHangman;
 
   const onUsePena = () => {
-    if (!challenge || !canPena) return;
-    startTransition(() => {
-      spendSupply("pena")
+    if (!challenge || !canPena || enviando.current) return;
+    enviando.current = true;
+    startTransition(async () => {
+      await spendSupply("pena")
         .then((r) => {
           setPenas(r.penas);
           setCordas(r.cordas);
@@ -190,14 +193,16 @@ export const Quiz = ({
             setHidden((prev) => [...prev, wrongVisible[0].id]);
           }
         })
-        .catch(() => toast.error("Ops! Algo deu errado. Tente de novo."));
+        .catch(() => toast.error("Ops! Algo deu errado. Tente de novo."))
+        .finally(() => (enviando.current = false));
     });
   };
 
   const onUseCorda = () => {
-    if (!challenge || !canCorda) return;
-    startTransition(() => {
-      spendSupply("corda")
+    if (!challenge || !canCorda || enviando.current) return;
+    enviando.current = true;
+    startTransition(async () => {
+      await spendSupply("corda")
         .then((r) => {
           setPenas(r.penas);
           setCordas(r.cordas);
@@ -207,7 +212,8 @@ export const Quiz = ({
           }
           setRopeBonus((n) => n + 1);
         })
-        .catch(() => toast.error("Ops! Algo deu errado. Tente de novo."));
+        .catch(() => toast.error("Ops! Algo deu errado. Tente de novo."))
+        .finally(() => (enviando.current = false));
     });
   };
 
@@ -233,8 +239,8 @@ export const Quiz = ({
   // forca do balão: o jogo termina sozinho (acertou a palavra ou soltou todas as cordas)
   const onHangmanSolved = () => {
     if (!challenge || status !== "none") return;
-    startTransition(() => {
-      upsertChallengeProgress(challenge.id, answerSeq.map((o) => o.id))
+    startTransition(async () => {
+      await upsertChallengeProgress(challenge.id, answerSeq.map((o) => o.id))
         .then((res) => {
           correctControls.play();
           setStatus("correct");
@@ -243,7 +249,10 @@ export const Quiz = ({
           announceSticker(res?.sticker);
           applySupplies(res?.supplies);
         })
-        .catch(() => toast.error("Ops! Algo deu errado. Tente de novo."));
+        .catch(() => {
+          toast.error("Ops! Algo deu errado. Tente de novo.");
+          setTentativa((n) => n + 1); // sem isso a criança ficava presa numa forca já resolvida
+        });
     });
   };
 
@@ -257,6 +266,7 @@ export const Quiz = ({
   };
 
   const onContinue = () => {
+    if (enviando.current) return;
     if (isHangman ? status === "none" : isBuild ? built.length < answerSeq.length : !selectedOption) return;
 
     if (status === "wrong") {
@@ -285,8 +295,9 @@ export const Quiz = ({
       : correctOption.id === selectedOption;
 
     if (isRight) {
-      startTransition(() => {
-        upsertChallengeProgress(challenge.id, isBuild ? built : (selectedOption as number))
+      enviando.current = true;
+      startTransition(async () => {
+        await upsertChallengeProgress(challenge.id, isBuild ? built : (selectedOption as number))
           .then((res) => {
             correctControls.play();
             setStatus("correct");
@@ -297,7 +308,8 @@ export const Quiz = ({
           })
           .catch(() =>
             toast.error("Ops! Algo deu errado. Tente de novo.")
-          );
+          )
+          .finally(() => (enviando.current = false));
       });
     } else {
       const attempts = wrongCount + 1;
@@ -410,6 +422,7 @@ export const Quiz = ({
                 )}
                 {isHangman ? (
                   <HangmanChallenge
+                    key={tentativa}
                     options={options}
                     status={status}
                     revealed={revealed}

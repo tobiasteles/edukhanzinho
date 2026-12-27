@@ -19,7 +19,7 @@ export const UserProgress = ({ activeCourse, points }: Props) => {
             src={activeCourse.imageSrc}
             priority
             alt={activeCourse.title}
-            className="rounded-xl border bg-edu-sky-soft object-contain p-0.5"
+            className="rounded-xl border border-edu-line bg-edu-sky-soft object-contain p-0.5"
             width={44}
             height={44}
           />

@@ -23,8 +23,8 @@ export const List = ({ courses, activeCourseId }: Props) => {
             return router.push("/learn")
         }
 
-        startTransition(() => {
-            upsertUserProgress(id)
+        startTransition(async () => {
+          await upsertUserProgress(id)
             .then(() => router.push("/learn"))
             .catch(() => toast.error("Ops! Algo deu errado. Tente de novo."));
         });

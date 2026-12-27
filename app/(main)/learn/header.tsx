@@ -9,7 +9,7 @@ type Props = {
 
 export const Header = ({ title }: Props) => {
     return (
-        <div className="sticky top-[56px] z-30 mb-5 flex items-center gap-x-3 border-b-2 bg-white pb-3 pt-3 lg:top-0 lg:z-50 lg:mt-[-28px] lg:pt-[28px]">
+        <div className="sticky top-[56px] z-30 mb-5 flex items-center gap-x-3 border-b-2 border-edu-line bg-white pb-3 pt-3 lg:top-0 lg:z-50 lg:mt-[-28px] lg:pt-[28px]">
             <Button variant="primaryOutline" size="lg" className="px-4" asChild>
                 <Link href="/courses" aria-label="Escolher outra etapa">
                     <ArrowLeft className="size-6 stroke-[3]" />
