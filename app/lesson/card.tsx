@@ -96,7 +96,9 @@ export const Card = ({
       }
       transition={{ duration: 0.35, ease: "easeOut" }}
       className={cn(
-        "flex h-full min-h-[88px] w-full cursor-pointer select-none flex-col justify-center rounded-3xl border-2 border-b-[6px] p-3 outline-none transition-colors focus-visible:ring-4 focus-visible:ring-edu-blue/30 lg:p-5 pr-14 lg:pr-16",
+        "flex h-full min-h-[88px] w-full cursor-pointer select-none flex-col justify-center rounded-3xl border-2 border-b-[6px] outline-none transition-colors focus-visible:ring-4 focus-visible:ring-edu-blue/30",
+        // com figura: o alto-falante ganha espaço em cima e a figura fica centralizada
+        imageSrc ? "px-3 pb-3 pt-11 lg:px-5 lg:pb-5 lg:pt-12" : "p-3 pr-14 lg:p-5 lg:pr-16",
         box,
         disabled && "pointer-events-none",
         type === "ASSIST" && "lg:p-4 lg:pr-16"
@@ -104,7 +106,7 @@ export const Card = ({
     >
       {audio}
       {imageSrc && (
-        <div className="relative mb-3 h-[clamp(88px,22dvh,220px)] w-full">
+        <div className="relative mb-2 h-[clamp(80px,14dvh,200px)] w-full lg:mb-3 lg:h-[clamp(88px,22dvh,220px)]">
           <Image
             src={imageSrc}
             fill
@@ -114,7 +116,7 @@ export const Card = ({
           />
         </div>
       )}
-      <div className="flex items-center gap-x-3 lg:gap-x-4">
+      <div className={cn("flex items-center gap-x-3 lg:gap-x-4", imageSrc && "justify-center")}>
         <span
           className={cn(
             "flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-ui text-lg font-semibold lg:h-12 lg:w-12 lg:text-xl",

@@ -29,6 +29,8 @@ return (
     <div className={cn(
         "grid auto-rows-fr gap-3 lg:gap-5", type === "ASSIST" && "grid-cols-1",
         type === "SELECT" && "grid-cols-2 lg:grid-cols-3",
+        // no celular, cartão que sobra sozinho na última linha fica no meio
+        type === "SELECT" && "max-lg:[&>*:last-child:nth-child(odd)]:col-span-2 max-lg:[&>*:last-child:nth-child(odd)]:w-[calc(50%-6px)] max-lg:[&>*:last-child:nth-child(odd)]:justify-self-center",
     )}>
         {options.filter((o) => !hiddenOptions?.includes(o.id)).map((option, i) => (
             <motion.div
